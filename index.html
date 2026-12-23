@@ -464,18 +464,42 @@
       align-items: center;
       justify-content: center;
       padding: 12px 0 8px;
-      perspective: 1450px;
+      perspective: 1550px;
+    }
+
+    .phone-stage::before {
+      content: "";
+      position: absolute;
+      width: 480px;
+      height: 440px;
+      max-width: 96%;
+      top: 46%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 38% 36%, rgba(41, 82, 255, 0.14), transparent 58%),
+        radial-gradient(circle at 64% 62%, rgba(29, 164, 99, 0.12), transparent 56%);
+      filter: blur(28px);
+      pointer-events: none;
+      animation: stageAura 7s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes stageAura {
+      0% { transform: translate(-50%, -50%) scale(0.96); opacity: 0.78; }
+      100% { transform: translate(-50%, -50%) scale(1.06); opacity: 1; }
     }
 
     .stage-floor-glow {
       position: absolute;
-      bottom: 48px;
-      width: 500px;
+      bottom: 44px;
+      width: 520px;
       max-width: 94%;
-      height: 54px;
+      height: 58px;
       border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(11, 31, 92, 0.24) 0%, rgba(11, 31, 92, 0) 70%);
-      filter: blur(12px);
+      background: radial-gradient(ellipse at center, rgba(11, 31, 92, 0.3) 0%, rgba(11, 31, 92, 0.1) 42%, rgba(11, 31, 92, 0) 74%);
+      filter: blur(14px);
       pointer-events: none;
       z-index: 0;
     }
@@ -503,20 +527,19 @@
       will-change: transform;
     }
 
-    /* Stacked Brushed Titanium Mid-Chassis Slices (16px real extruded edge) */
+    /* Solid Brushed Titanium Mid-Chassis Slices (seamless edge without gaps) */
     .chassis-slice {
       position: absolute;
       inset: 0;
       border-radius: 38px;
-      background: linear-gradient(90deg, #B6C0D6 0%, #2C3754 14%, #0E1733 50%, #3E4B6D 86%, #BAC4DA 100%);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: linear-gradient(135deg, #98A5C4 0%, #3E4D72 32%, #192444 68%, #8E9BBD 100%);
       pointer-events: none;
     }
-    .chassis-slice.s1 { transform: translateZ(5px); }
-    .chassis-slice.s2 { transform: translateZ(2.5px); }
+    .chassis-slice.s1 { transform: translateZ(6px); }
+    .chassis-slice.s2 { transform: translateZ(3px); }
     .chassis-slice.s3 { transform: translateZ(0px); }
-    .chassis-slice.s4 { transform: translateZ(-2.5px); }
-    .chassis-slice.s5 { transform: translateZ(-5px); }
+    .chassis-slice.s4 { transform: translateZ(-3px); }
+    .chassis-slice.s5 { transform: translateZ(-6px); }
 
     /* Physical Side Buttons */
     .hw-btn {
@@ -716,13 +739,14 @@
       justify-content: center;
       align-items: center;
       gap: 4px;
-      margin-top: 28px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
+      margin-top: 26px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(11, 31, 92, 0.14);
       border-radius: 999px;
-      padding: 4px;
-      box-shadow: var(--shadow-sm);
+      padding: 5px;
+      box-shadow: 0 14px 32px rgba(11, 31, 92, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.8);
       max-width: 100%;
     }
 
@@ -730,17 +754,18 @@
       border: 0;
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.69rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       white-space: nowrap;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, transform 0.2s ease;
     }
 
     .orbit-pill-btn.is-active {
-      background: var(--navy);
+      background: linear-gradient(135deg, #1639A6 0%, var(--navy) 100%);
       color: #FFFFFF;
+      box-shadow: 0 6px 14px rgba(11, 31, 92, 0.26);
     }
 
     .phone-screen {
@@ -3870,7 +3895,8 @@
 
           const targetX = rx * s;
           const targetZ = rz * c - 26;
-          const targetY = ry * c - 18;
+          const floatY = Math.sin(now * 0.0014 + i * 1.25) * 4.5 * fanT;
+          const targetY = ry * c - 18 + floatY;
           const targetSc = 0.87 + 0.08 * c;
 
           const x = targetX * fanT;
@@ -3886,6 +3912,16 @@
           phone.style.opacity = op.toFixed(3);
           phone.style.zIndex = String(zIdx);
           phone.style.pointerEvents = c > 0.25 && fanT > 0.7 ? 'auto' : 'none';
+
+          // Depth lighting & dynamic glass specular glare on front/back faces (never on preserve-3d parent)
+          const depthLight = 0.78 + 0.22 * ((c + 1) * 0.5);
+          const frontFace = phone.querySelector('.phone-front');
+          const backFace = phone.querySelector('.phone-back');
+          const glareEl = phone.querySelector('.oled-glare');
+          if (frontFace) frontFace.style.filter = 'brightness(' + depthLight.toFixed(3) + ')';
+          if (backFace) backFace.style.filter = 'brightness(' + (0.82 + 0.18 * ((1 - c) * 0.5)).toFixed(3) + ')';
+          if (glareEl) glareEl.style.opacity = (0.35 + Math.abs(s) * 0.55).toFixed(2);
+
           const screen = phone.querySelector('.phone-screen');
           if (screen) screen.style.pointerEvents = c > 0.72 && fanT > 0.9 ? 'auto' : 'none';
         });
