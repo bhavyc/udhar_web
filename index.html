@@ -2793,7 +2793,7 @@
                     <div class="app-status" style="color:#0F172A;margin-bottom:8px;"><span>9:41</span><span class="app-notch" aria-hidden="true"></span><span>5G</span></div>
                     <div style="font-size:0.68rem;font-weight:800;color:#0F172A;display:flex;align-items:center;gap:6px;"><span>&larr;</span><span>Add Vendor by Yourself</span></div>
                   </div>
-                  <div style="padding:14px 12px 12px;display:flex;flex-direction:column;gap:10px;flex:1;background:#FFFFFF;">
+                  <div style="padding:14px 12px 16px;display:flex;flex-direction:column;gap:10px;flex:1 1 auto;height:100%;background:#FFFFFF;">
                     <div>
                       <div style="font-size:0.54rem;font-weight:700;color:#475569;margin-bottom:4px;">Name</div>
                       <div style="background:#F1F5F9;border:1px solid rgba(11,31,92,0.08);border-radius:9px;padding:8px 10px;font-size:0.56rem;color:#64748B;display:flex;align-items:center;gap:7px;">
@@ -3813,9 +3813,9 @@
         const elapsed = now - introStartTs;
 
         const vw = window.innerWidth;
-        const rx = vw <= 440 ? 96 : vw <= 680 ? 122 : 176;
-        const rz = vw <= 440 ? 84 : vw <= 680 ? 105 : 148;
-        const ry = vw <= 440 ? 14 : vw <= 680 ? 18 : 24;
+        const rx = vw <= 440 ? 108 : vw <= 680 ? 138 : 206;
+        const rz = vw <= 440 ? 96 : vw <= 680 ? 120 : 176;
+        const ry = vw <= 440 ? 16 : vw <= 680 ? 22 : 28;
 
         // Phase 1 & 2: Single centered splash phone -> 360° spin -> reveal live ledger
         if (elapsed < 1950) {
