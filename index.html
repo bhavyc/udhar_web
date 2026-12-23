@@ -3935,29 +3935,6 @@
       }
       requestAnimationFrame(tickCarousel);
 
-      const appFilters = document.querySelectorAll('.app-filter');
-      appFilters.forEach((f) => f.addEventListener('click', () => {
-        appFilters.forEach((x) => x.classList.remove('is-active'));
-        f.classList.add('is-active');
-      }));
-
-      const toastEl = document.getElementById('app-toast');
-      const toastTxt = document.getElementById('app-toast-txt');
-      const toastVal = document.getElementById('app-toast-val');
-      let toastTimer = null;
-      function showToast(msg, val) {
-        if (!toastEl) return;
-        toastTxt.textContent = msg;
-        toastVal.textContent = val || '';
-        toastEl.classList.add('is-open');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('is-open'), 2200);
-      }
-
-      document.getElementById('app-rem-btn').addEventListener('click', () => showToast('Reminder date set ✓', 'No-Cost'));
-      document.getElementById('app-rx-btn').addEventListener('click', () => showToast('Payment received ✓', '+ ₹200'));
-      document.getElementById('app-gv-btn').addEventListener('click', () => showToast('Credit entry saved ✓', '− ₹500'));
-
       // ================= 6. B2B VENDOR CREDIT STUDIO =================
       const vBtns = document.querySelectorAll('[data-vendor-mode]');
       const step1Desc = document.getElementById('b2b-step1-desc');
