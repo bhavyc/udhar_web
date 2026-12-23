@@ -3867,8 +3867,8 @@
         const elapsed = now - introStartTs;
 
         const vw = window.innerWidth;
-        const rx = vw <= 440 ? 108 : vw <= 680 ? 138 : 206;
-        const rz = vw <= 440 ? 96 : vw <= 680 ? 120 : 176;
+        const rx = vw <= 440 ? 116 : vw <= 680 ? 148 : 206;
+        const rz = vw <= 440 ? 132 : vw <= 680 ? 146 : 186;
         const ry = vw <= 440 ? 16 : vw <= 680 ? 22 : 28;
 
         // Phase 1 & 2: Single centered splash phone -> 360° spin -> reveal live ledger
@@ -3923,10 +3923,10 @@
           }
 
           const targetX = rx * s;
-          const targetZ = rz * c - 26;
+          const targetZ = rz * c - 28;
           const floatY = Math.sin(now * 0.0014 + i * 1.25) * 4.5 * fanT;
           const targetY = ry * c - 18 + floatY;
-          const targetSc = 0.87 + 0.08 * c;
+          const targetSc = vw <= 680 ? (0.81 + 0.14 * c) : (0.86 + 0.09 * c);
 
           const x = targetX * fanT;
           const y = i === 0 ? -10 + (targetY + 10) * fanT : targetY * fanT;
@@ -3942,13 +3942,7 @@
           phone.style.zIndex = String(zIdx);
           phone.style.pointerEvents = c > 0.25 && fanT > 0.7 ? 'auto' : 'none';
 
-          // Depth lighting & dynamic glass specular glare on front/back faces (never on preserve-3d parent)
-          const depthLight = 0.78 + 0.22 * ((c + 1) * 0.5);
-          const frontFace = phone.querySelector('.phone-front');
-          const backFace = phone.querySelector('.phone-back');
           const glareEl = phone.querySelector('.oled-glare');
-          if (frontFace) frontFace.style.filter = 'brightness(' + depthLight.toFixed(3) + ')';
-          if (backFace) backFace.style.filter = 'brightness(' + (0.82 + 0.18 * ((1 - c) * 0.5)).toFixed(3) + ')';
           if (glareEl) glareEl.style.opacity = (0.35 + Math.abs(s) * 0.55).toFixed(2);
 
           const screen = phone.querySelector('.phone-screen');
