@@ -2552,7 +2552,7 @@
       .browser-bar { flex-wrap: wrap; gap: 10px; padding: 12px 14px; }
       .browser-url { order: 3; width: 100%; font-size: 0.72rem; }
       .consent-hdr { flex-direction: column; align-items: flex-start; gap: 10px; }
-      .orbit-carousel { height: 470px; }
+      .orbit-carousel { height: 420px; }
       .orbit-phone { width: 204px; height: 392px; }
       .r-tag { display: none; }
       .r-blip.is-defaulter .r-tag { display: block; font-size: 0.56rem; }
@@ -2565,11 +2565,11 @@
       .hero-cta-row { flex-direction: column; align-items: stretch; }
       .hero-cta-row .btn { width: 100%; }
       .sim-grid { grid-template-columns: 1fr; }
-      .orbit-carousel { height: 435px; }
-      .orbit-phone { width: 186px; height: 368px; border-radius: 28px; }
-      .chassis-slice, .phone-front, .phone-back { border-radius: 28px; }
-      .phone-front { padding: 5px; }
-      .phone-screen { border-radius: 23px; }
+      .orbit-carousel { height: 360px; }
+      .orbit-phone { width: 204px; height: 392px; border-radius: 32px; }
+      .chassis-slice, .phone-front, .phone-back { border-radius: 32px; }
+      .phone-front { padding: 6px; }
+      .phone-screen { border-radius: 26px; }
       .app-hdr { padding: 10px 10px 34px; }
       .app-summary { margin: -24px 8px 8px; }
       .app-list { margin: 0 7px 8px; gap: 5px; }
@@ -3867,9 +3867,10 @@
         const elapsed = now - introStartTs;
 
         const vw = window.innerWidth;
-        const rx = vw <= 440 ? 116 : vw <= 680 ? 148 : 206;
-        const rz = vw <= 440 ? 132 : vw <= 680 ? 146 : 186;
-        const ry = vw <= 440 ? 16 : vw <= 680 ? 22 : 28;
+        const mobScale = vw <= 440 ? 0.74 : vw <= 680 ? 0.86 : 1;
+        const rx = vw <= 440 ? 132 : vw <= 680 ? 156 : 206;
+        const rz = vw <= 440 ? 138 : vw <= 680 ? 150 : 186;
+        const ry = vw <= 440 ? 14 : vw <= 680 ? 20 : 28;
 
         // Phase 1 & 2: Single centered splash phone -> 360° spin -> reveal live ledger
         if (elapsed < 1950) {
@@ -3879,7 +3880,7 @@
 
           ringPhones.forEach((phone, i) => {
             if (i === 0) {
-              phone.style.transform = 'translate3d(0px, -10px, 90px) rotateY(' + spinDeg.toFixed(2) + 'deg) scale(1.02)';
+              phone.style.transform = 'translate3d(0px, -10px, 90px) rotateY(' + spinDeg.toFixed(2) + 'deg) scale(' + (1.02 * mobScale).toFixed(3) + ')';
               phone.style.opacity = '1';
               phone.style.zIndex = '90';
               phone.style.pointerEvents = 'auto';
@@ -3926,12 +3927,12 @@
           const targetZ = rz * c - 28;
           const floatY = Math.sin(now * 0.0014 + i * 1.25) * 4.5 * fanT;
           const targetY = ry * c - 18 + floatY;
-          const targetSc = vw <= 680 ? (0.81 + 0.14 * c) : (0.86 + 0.09 * c);
+          const targetSc = (vw <= 680 ? (0.81 + 0.14 * c) : (0.86 + 0.09 * c)) * mobScale;
 
           const x = targetX * fanT;
           const y = i === 0 ? -10 + (targetY + 10) * fanT : targetY * fanT;
           const z = i === 0 ? 90 + (targetZ - 90) * fanT : -160 + (targetZ + 160) * fanT;
-          const sc = i === 0 ? 1.02 + (targetSc - 1.02) * fanT : 0.84 + (targetSc - 0.84) * fanT;
+          const sc = i === 0 ? (1.02 * mobScale) + (targetSc - 1.02 * mobScale) * fanT : (0.84 * mobScale) + (targetSc - 0.84 * mobScale) * fanT;
           const op = i === 0 ? 1 : fanT;
           const zIdx = Math.round(50 + 30 * c);
 
